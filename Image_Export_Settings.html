@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Export Settings Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #1a1a1a;
+    background: #f5f5f0;
+    padding: 32px 16px;
+  }
+
+  .page {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Section card */
+  .card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #f0f0eb;
+    border-bottom: 1px solid #ddd;
+    font-weight: 700;
+    font-size: 15px;
+  }
+ 
+  /* Sub-section within card */
+  .card-sub-header {
+    padding: 14px 20px 4px 20px;
+    border-bottom: none;
+  }
+ 
+  .card-sub-heading {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+ 
+  .card-sub-desc {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2a2a2a;
+    padding: 0 20px 12px 20px;
+    border-bottom: 1px solid #eee;
+  }
+  .card-header .check-icon {
+    width: 20px;
+    height: 20px;
+    background: #3a7d3a;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    border-bottom: 2px solid #ddd;
+  }
+
+  thead th {
+    padding: 10px 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+    letter-spacing: 0.02em;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #eee;
+  }
+
+  tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  tbody td {
+    padding: 12px 20px;
+    vertical-align: top;
+  }
+
+  td.setting-name {
+    font-weight: 600;
+    width: 220px;
+    color: #1a1a1a;
+  }
+
+  td.use-col {
+    width: 130px;
+    white-space: nowrap;
+  }
+
+  td.why-col {
+    color: #444;
+  }
+
+  td.nobold {
+    font-weight: 300;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+
+  .status .icon {
+    font-size: 13px;
+    width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .status.on .icon  { background: #d4edda; color: #2e7d32; }
+  .status.off .icon { background: #fde8e8; color: #c0392b; }
+  .status.optional .icon { background: #fde8e8; color: #c0392b; }
+  .status.always-on .icon { background: #d4edda; color: #2e7d32; }
+
+  /* Prose section */
+  .prose {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 18px 20px;
+    font-size: 14px;
+    color: #2a2a2a;
+    line-height: 1.7;
+  }
+
+  .prose p { margin-bottom: 6px; }
+  .prose p:last-child { margin-bottom: 0; }
+
+  /* Bullet section */
+  .bullet-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .bullet-card .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #f0f0eb;
+    border-bottom: 1px solid #ddd;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .bullet-card .section-title .check-icon {
+    width: 20px;
+    height: 20px;
+    background: #3a7d3a;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .bullet-card .sub-section {
+    padding: 16px 20px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .bullet-card .sub-section:last-child {
+    border-bottom: none;
+  }
+
+  .bullet-card .sub-heading {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #1a1a1a;
+  }
+
+  .bullet-card ul {
+    list-style: disc;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #2a2a2a;
+  }
+
+  .bullet-card ul li {
+    line-height: 1.55;
+  }
+
+  /* Quick rule table */
+  .quick-table {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .quick-table .qt-header {
+    padding: 14px 20px;
+    background: #f0f0eb;
+    border-bottom: 1px solid #ddd;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .quick-table table { width: 100%; border-collapse: collapse; }
+
+  .quick-table thead th {
+    padding: 10px 20px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+    border-bottom: 2px solid #ddd;
+  }
+
+  .quick-table tbody tr { border-bottom: 1px solid #eee; }
+  .quick-table tbody tr:last-child { border-bottom: none; }
+
+  .quick-table tbody td {
+    padding: 11px 20px;
+    color: #2a2a2a;
+  }
+
+  .quick-table tbody td:last-child {
+    
+  }
+
+  /* inline formatting helpers */
+  b { font-weight: 700; }
+  .arrow::after { content: ' →'; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SVG Logo Settings Card -->
+  <div class="card">
+    <div class="card-header">
+      <span class="check-icon">✓</span>
+      Recommended settings (for SVG)
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Use?</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="setting-name">Export text as curves</td>
+          <td class="use-col"><span class="status on"><span class="icon">✓</span> On</span></td>
+          <td class="why-col">Prevents font issues; ensures the logo looks identical everywhere</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Longer text spans</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off</span></td>
+          <td class="why-col">Can cause layout inconsistencies; safer to keep off</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Relative coordinates</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off</span></td>
+          <td class="why-col">Absolute coordinates are more predictable and reliable</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Use hex colors</td>
+          <td class="use-col"><span class="status optional"><span class="icon">✕</span> Optional</span></td>
+          <td class="why-col">Doesn't matter much, but off keeps file slightly cleaner</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Flatten transforms</td>
+          <td class="use-col"><span class="status on"><span class="icon">✓</span> On</span></td>
+          <td class="why-col">Removes transform complexity → better compatibility</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Use tile patterns</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off</span></td>
+          <td class="why-col">Can break in some renderers; avoid unless needed</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Set viewBox</td>
+          <td class="use-col"><span class="status always-on"><span class="icon">✓</span> Always ON</span></td>
+          <td class="why-col">Critical for proper scaling responsiveness</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Add line breaks</td>
+          <td class="use-col"><span class="status on"><span class="icon">✓</span> On</span></td>
+          <td class="why-col">Keeps the Group names for different elements ("icon," "subtext") <p> <b>NOTE:</b> In Affinity, right click an element, select Group, name the Layer in side panel</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SVG to PDF prose -->
+  <div class="prose">
+    <p>When exporting a <b>logo from SVG to PDF</b>, the goal is to keep it <b>clean, vector-accurate, and print-safe</b>. For most logo exports (especially for print or sharing), use these settings:</p>
+  </div>
+
+  <!-- PDF Settings Card -->
+  <div class="card">
+    <div class="card-header">Recommended settings (for exporting a logo from SVG to PDF)</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Use?</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="setting-name">Convert image color spaces</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off</span></td>
+          <td class="why-col">Prevents unwanted color conversion. Keeps original logo colors intact.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Honor spot colors</td>
+          <td class="use-col"><span class="status on"><span class="icon">✓</span> On</span></td>
+          <td class="why-col">Important if the logo uses <b>Pantone or spot inks</b> for printing.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Overprint black</td>
+          <td class="use-col"><span class="status on"><span class="icon">✓</span> On</span></td>
+          <td class="why-col">Standard print-safe setting; prevents registration issues with black.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Include hyperlinks</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off</span></td>
+          <td class="why-col">Logos typically don't need clickable links.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Include bookmarks</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off</span></td>
+          <td class="why-col">Only needed for documents with navigation.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Include layers</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off (usually)</span></td>
+          <td class="why-col">Keeps the PDF simpler and more compatible.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Include invisible layers</td>
+          <td class="use-col"><span class="status off"><span class="icon">✕</span> Off</span></td>
+          <td class="why-col">Prevents hidden objects from being embedded in the PDF.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Line art prose -->
+  <div class="prose">
+    <p>For <b>exporting line art (logos, icons, drawings, diagrams)</b>, the best choice from that list is:</p>
+  </div>
+
+  <!-- Nearest Neighbor Card -->
+  <div class="bullet-card">
+    <div class="section-title">
+      <span class="check-icon">✓</span>
+      Nearest Neighbor (for exporting line art)
+    </div>
+    <div class="sub-section">
+      <div class="sub-heading">Why:</div>
+      <ul>
+        <li>Preserves <b>hard, crisp edges</b></li>
+        <li>Prevents <b>blurring, halos, and anti-aliasing</b></li>
+        <li>Keeps lines <b>exactly 1-pixel wide</b> when scaling</li>
+        <li>Ideal for <b>black &amp; white or limited-color artwork</b></li>
+      </ul>
+    </div>
+    <div class="sub-section">
+      <div class="sub-heading">When to use the others (and why they're usually worse for line art)</div>
+      <ul>
+        <li><b>Bilinear</b> – Softens edges → lines look fuzzy</li>
+        <li><b>Bicubic</b> – Smoother, but introduces blur and gray pixels (Best for Downscaling)</li>
+        <li><b>Lanczos 3 (Separable / Non-Separable)</b> – Best for <b>photos</b>, not line art; creates ringing and edge artifacts</li>
+      </ul>
+    </div>
+    <div class="sub-section">
+      <div class="sub-heading">Best practice (important)</div>
+      <ul>
+        <li>If scaling UP or DOWN line art → Nearest Neighbor</li>
+        <li>If exporting at 100% (no scaling) → resampling doesn't matter</li>
+        <li>If possible → export as SVG or PDF instead of raster (PNG/JPG)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Quick rule of thumb -->
+  <div class="quick-table">
+    <div class="qt-header">Quick rule of thumb</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Graphic Type</th>
+          <th>Best Resample</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Line art / icons</td>
+          <td>Nearest Neighbor</td>
+        </tr>
+        <tr>
+          <td>Pixel art</td>
+          <td>Nearest Neighbor</td>
+        </tr>
+        <tr>
+          <td>Photos</td>
+          <td>Lanczos 3</td>
+        </tr>
+        <tr>
+          <td>Best for Downscaling</td>
+          <td>Bicubic (only if unavoidable)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+
+  <!-- Quick rule of thumb -->
+  <div class="quick-table">
+    <div class="qt-header">Resampling Settings Breakdown</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Best Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lanczos 3 (Separable)</td>
+	  <td><b>Complex illustrations & logos.</b>	The gold standard. It provides the sharpest results and best color accuracy by using a complex mathematical formula to minimize blur.</td>
+        </tr>
+        <tr>
+          <td>Bicubic</td>
+          <td><b>General marketing graphics.</b>	Very smooth and standard. It’s the "safe" middle ground that avoids the "ringing" artifacts that Lanczos can occasionally produce.</td>
+        </tr>
+        <tr>
+          <td>Bilinear</td>
+          <td><b>Fast previews.</b>	Faster but softer than Bicubic. It can make fine lines or small text look a bit "mushy."</td>
+        </tr>
+        <tr>
+          <td>Nearest Neighbor</td>
+          <td><b>Pixel art or tiny icons.</b>	No smoothing at all. Use this only if you want the PNG to look intentionally blocky or "retro," or if you need to maintain hard, aliased edges.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card">
+    <div class="card-header">
+      <span class="check-icon">✓</span>
+      Best Export Settings for This Logo
+    </div>
+ 
+    <!-- PNG sub-section -->
+    <div class="card-sub-header">
+      <div class="card-sub-heading">PNG (for normal use)</div>
+    </div>
+    <div class="card-sub-desc">Recommended when you need transparency, web use, or app/UI assets.</div>
+ 
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Value</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="setting-name">Interlacing</td>
+          <td class="value-col">Off</td>
+          <td class="why-col">Cleaner loading, avoids blurry first-pass.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Bit Depth</td>
+          <td class="value-col">RGBA 8</td>
+          <td class="why-col">Full color + transparency, ideal for logos.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Compression</td>
+          <td class="value-col">6 (medium)</td>
+          <td class="why-col">Lossless—keeps file size smaller with zero quality loss.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">pHYs DPI</td>
+          <td class="value-col">96</td>
+          <td class="why-col">Standard for web + general use.</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Antialias</td>
+          <td class="value-col">0-1</td>
+          <td class="why-col">1 for smoothest edges around curves (your logo has many curves).<p> 0 to keep pixels or edges crisp.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+ 
+  <!-- For Print Card -->
+  <div class="card">
+    <div class="card-header">
+      <span class="emoji-icon">🎯</span>
+      For Print (business cards, shirts, signage, decals)
+    </div>
+    <div class="card-sub-desc" style="padding-top: 12px;">If exporting PNG instead of SVG:</div>
+ 
+    <table>
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="setting-name">px size</td>
+          <td class="value-col">at least <b>3000px wide</b></td>
+        </tr>
+        <tr>
+          <td class="setting-name">DPI</td>
+          <td class="value-col">300</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Color</td>
+          <td class="value-col">Same RGBA 8</td>
+        </tr>
+        <tr>
+          <td class="setting-name">Antialias</td>
+          <td class="value-col">2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+ 
+  <!-- Footer prose -->
+  <div class="prose">
+    <p>Footer</p>
+  </div>
+
+</div>
+</body>
+</html>
